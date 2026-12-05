@@ -16,7 +16,12 @@
 [ext_resource type="PackedScene" uid="uid://dt5ax82ikkih2" path="res://Buildings/shop.tscn" id="14_h6smj"]
 [ext_resource type="PackedScene" uid="uid://dg13pfw6kuuth" path="res://Collectbles/gold.tscn" id="15_v5j5c"]
 [ext_resource type="PackedScene" uid="uid://dqe013whn5tis" path="res://scn/UI/pause_menu.tscn" id="16_5pxul"]
+[ext_resource type="Texture2D" uid="uid://bl2534erl7wyv" path="res://oak_woods_v1.0/healt_bar/mob_healt_empty.png" id="16_ait7k"]
+[ext_resource type="Texture2D" uid="uid://c7a47nq4btmme" path="res://oak_woods_v1.0/healt_bar/mob_healt_progress.png" id="17_42xju"]
 [ext_resource type="AudioStream" uid="uid://1jfuf8ti12tb" path="res://assets/music/medieval-fantasy-142837.mp3" id="17_fedht"]
+[ext_resource type="Script" uid="uid://coo1fa31ao0fj" path="res://healt_bar.gd" id="18_42xju"]
+[ext_resource type="Script" uid="uid://b0fm0qbjoxprr" path="res://gold_counter.gd" id="19_ilwjd"]
+[ext_resource type="Texture2D" uid="uid://botrbay2jccrn" path="res://oak_woods_v1.0/Gold.png" id="20_y3bce"]
 
 [sub_resource type="GDScript" id="GDScript_fedht"]
 resource_name = "manager"
@@ -508,34 +513,6 @@ texture = ExtResource("6_8cye3")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_2orkt")
 
-[sub_resource type="GDScript" id="GDScript_5pxul"]
-script/source = "extends Label
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	text = \"HP: \" + str($\"../../Player\".health)
-"
-
-[sub_resource type="GDScript" id="GDScript_v5j5c"]
-script/source = "extends Label
-
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	text = \"GOLD: \" + str($\"../../Player\".gold)
-"
-
 [node name="Level" type="Node2D" unique_id=1175395021]
 
 [node name="Manager" type="Node" parent="." unique_id=1410116801]
@@ -545,6 +522,7 @@ script = SubResource("GDScript_fedht")
 [node name="BG" type="ParallaxBackground" parent="." unique_id=1481254032]
 
 [node name="ParallaxLayer" type="ParallaxLayer" parent="BG" unique_id=292512344]
+motion_scale = Vector2(0.1, 0.1)
 motion_mirroring = Vector2(1154.565, 0)
 
 [node name="BackgroundLayer1" type="Sprite2D" parent="BG/ParallaxLayer" unique_id=516665323]
@@ -553,6 +531,7 @@ scale = Vector2(3.6080108, 3.6000001)
 texture = ExtResource("2_1ainy")
 
 [node name="ParallaxLayer2" type="ParallaxLayer" parent="BG" unique_id=951308452]
+motion_scale = Vector2(0.4, 0.4)
 motion_mirroring = Vector2(1162.299, 0)
 
 [node name="BackgroundLayer2" type="Sprite2D" parent="BG/ParallaxLayer2" unique_id=307831699]
@@ -565,6 +544,7 @@ position = Vector2(700, 539)
 texture = ExtResource("3_8b0r0")
 
 [node name="ParallaxLayer3" type="ParallaxLayer" parent="BG" unique_id=1589324693]
+motion_scale = Vector2(0.7, 0.7)
 motion_mirroring = Vector2(1157.269, 0)
 script = ExtResource("4_km5ld")
 
@@ -615,21 +595,36 @@ position = Vector2(672, 536)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=562512541]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=693096269]
-offset_left = 23.0
-offset_top = 14.0
-offset_right = 63.0
-offset_bottom = 37.0
-text = "HP: "
-script = SubResource("GDScript_5pxul")
+[node name="HealthBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1657854133]
+texture_filter = 1
+offset_left = 30.0
+offset_top = 20.0
+offset_right = 70.0
+offset_bottom = 60.0
+scale = Vector2(4, 4)
+value = 100.0
+texture_under = ExtResource("16_ait7k")
+texture_progress = ExtResource("17_42xju")
+tint_progress = Color(1, 0, 0, 1)
+script = ExtResource("18_42xju")
 
-[node name="Label2" type="Label" parent="CanvasLayer" unique_id=812356277]
-offset_left = 24.0
-offset_top = 40.0
-offset_right = 78.0
-offset_bottom = 63.0
-text = "GOLD: "
-script = SubResource("GDScript_v5j5c")
+[node name="GoldCounter" type="HBoxContainer" parent="CanvasLayer" unique_id=2075795957]
+offset_left = 30.0
+offset_top = 50.0
+offset_right = 84.0
+offset_bottom = 90.0
+script = ExtResource("19_ilwjd")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/GoldCounter" unique_id=251442483]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("20_y3bce")
+expand_mode = 3
+
+[node name="Label" type="Label" parent="CanvasLayer/GoldCounter" unique_id=785580852]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
 
 [node name="PauseMenu" parent="CanvasLayer" unique_id=979769648 instance=ExtResource("16_5pxul")]
 process_mode = 2

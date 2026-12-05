@@ -35,5 +35,8 @@ func _physics_process(delta: float) -> void:
 		
 	elif direction == 1:
 		$AnimatedSprite2D.flip_h = false
-
+	
+	# Временный тест: отнимаем 10 HP при нажатии стрелки вниз
+	if Input.is_action_just_pressed("ui_down"):
+		health -= 10
 	move_and_slide()
