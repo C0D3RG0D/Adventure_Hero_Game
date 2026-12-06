@@ -1,0 +1,228 @@
+[gd_scene format=3 uid="uid://uf3wraxiefjp"]
+
+[ext_resource type="Texture2D" uid="uid://dqnwkc77nawo2" path="res://oak_woods_v1.0/Skeleton/Take Hit.png" id="1_wwbpb"]
+[ext_resource type="Texture2D" uid="uid://dqs00o71oisje" path="res://oak_woods_v1.0/Skeleton/Death.png" id="2_7hjwy"]
+[ext_resource type="Texture2D" uid="uid://d4gphoo8asnb7" path="res://oak_woods_v1.0/Skeleton/Idle.png" id="3_k1f85"]
+[ext_resource type="Texture2D" uid="uid://bok3a8fv4k7jl" path="res://oak_woods_v1.0/Skeleton/Walk.png" id="4_cjg8j"]
+
+[sub_resource type="GDScript" id="GDScript_riqys"]
+script/source = "extends CharacterBody2D
+
+var gravity = ProjectSettings.get_setting(\"physics/2d/default_gravity\")
+
+var chase = false
+var speed = 100
+@onready var anim = $AnimatedSprite2D
+var alive = true
+
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+	var player = $\"../../Player/Player\"
+	var direction = (player.position - self.position).normalized()
+	if alive == true:
+		if chase == true:
+			velocity.x = direction.x * speed
+		else:
+			velocity.x = 0
+			anim.play(\"Idle\")
+		if direction.x < 0:
+			$AnimatedSprite2D.flip_h = true
+		else:
+			$AnimatedSprite2D.flip_h = false
+		
+	move_and_slide()
+	
+
+func _on_detector_body_entered(body: Node2D) -> void:
+	if body.name == \"Player\":
+		chase = true
+
+
+func _on_death_body_entered(body: Node2D) -> void:
+	if body.name == \"Player\":
+		body.velocity.y -= 200 
+		death()
+		
+func _on_death_2_body_entered(body: Node2D) -> void:
+	if body.name == \"Player\":
+		if alive == true:
+			body.health -= 40
+		death()
+
+
+func _on_detector_body_exited(body: Node2D) -> void:
+	if body.name == \"Player\":
+		chase = false
+		
+		
+func death():
+	alive = false
+	anim.play(\"Death\")
+	await anim.animation_finished
+	queue_free()
+"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_riqys"]
+radius = 8.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gikci"]
+atlas = ExtResource("1_wwbpb")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3usgg"]
+atlas = ExtResource("1_wwbpb")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_23d64"]
+atlas = ExtResource("2_7hjwy")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ym868"]
+atlas = ExtResource("2_7hjwy")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1gri6"]
+atlas = ExtResource("2_7hjwy")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6nj54"]
+atlas = ExtResource("2_7hjwy")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fqdpr"]
+atlas = ExtResource("3_k1f85")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oe7ya"]
+atlas = ExtResource("3_k1f85")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kx466"]
+atlas = ExtResource("3_k1f85")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m6nr3"]
+atlas = ExtResource("3_k1f85")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oag0n"]
+atlas = ExtResource("4_cjg8j")
+region = Rect2(0, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5ihtp"]
+atlas = ExtResource("4_cjg8j")
+region = Rect2(150, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tw3cg"]
+atlas = ExtResource("4_cjg8j")
+region = Rect2(300, 0, 150, 150)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wyexo"]
+atlas = ExtResource("4_cjg8j")
+region = Rect2(450, 0, 150, 150)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bhunq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gikci")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3usgg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_23d64")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ym868")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1gri6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6nj54")
+}],
+"loop": 0,
+"name": &"Death",
+"speed": 15.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fqdpr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oe7ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kx466")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m6nr3")
+}],
+"loop": 0,
+"name": &"Idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oag0n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5ihtp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tw3cg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wyexo")
+}],
+"loop": 2,
+"name": &"Walk",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
+radius = 54.037025
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wwbpb"]
+size = Vector2(8, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7hjwy"]
+size = Vector2(20, 4)
+
+[node name="Skeleton" type="CharacterBody2D" unique_id=1345936824]
+script = SubResource("GDScript_riqys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=568714541]
+shape = SubResource("CapsuleShape2D_riqys")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=795550713]
+position = Vector2(-1, -1)
+scale = Vector2(0.64, 0.64)
+sprite_frames = SubResource("SpriteFrames_bhunq")
+animation = &"Death"
+
+[node name="Detector" type="Area2D" parent="." unique_id=705313605]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detector" unique_id=953059060]
+shape = SubResource("CircleShape2D_bhunq")
+
+[node name="Death" type="Area2D" parent="." unique_id=973472644]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death" unique_id=1507339543]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_wwbpb")
+
+[node name="Death2" type="Area2D" parent="." unique_id=372429194]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Death2" unique_id=1563039128]
+shape = SubResource("RectangleShape2D_7hjwy")
+
+[connection signal="body_entered" from="Detector" to="." method="_on_detector_body_entered"]
+[connection signal="body_exited" from="Detector" to="." method="_on_detector_body_exited"]
+[connection signal="body_entered" from="Death" to="." method="_on_death_body_entered"]
+[connection signal="body_entered" from="Death2" to="." method="_on_death_2_body_entered"]

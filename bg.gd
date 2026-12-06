@@ -3,5 +3,5 @@ extends ParallaxLayer
 var speed = 100
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-#func _process(delta):
-	#motion_offset.x -= speed * delta
+func _process(delta):
+	motion_offset.x -= speed * delta
